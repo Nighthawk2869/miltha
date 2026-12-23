@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Prophecy Constellation — MILTHA</title>
+<!-- share -->
+<meta name="description" content="Forty-one prophecies of the Messiah from the Law, the Psalms and the Prophets, and where the New Testament sees them fulfilled in Jesus Christ. Read each one in the King James text and study it in Hebrew and Greek.">
+<link rel="canonical" href="https://miltha.org/constellation.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MILTHA">
+<meta property="og:title" content="The Prophecy Constellation — MILTHA">
+<meta property="og:description" content="Forty-one prophecies of the Messiah from the Law, the Psalms and the Prophets, and where the New Testament sees them fulfilled in Jesus Christ.">
+<meta property="og:url" content="https://miltha.org/constellation.html">
+<meta property="og:image" content="https://miltha.org/img/miltha-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MILTHA — The Word, as it was spoken. Hebrew · Greek · Aramaic">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0A0A0F">
+<!-- /share -->
+<link rel="stylesheet" href="css/miltha.css">
+<style>
+:root{
+  --void:#02020A;--goldB:#FFD080;--silver:#B8B0A0;
+  --torah:#5AFF8A;--wisdom:#FFD966;--prophets:#FF6B6B;--christ:#FFF4C2;
+}
+html,body{height:100%;overflow:hidden;background:var(--void)}
+body::before{display:none}
+#c{position:fixed;left:0;top:var(--nav-h);width:100%;height:calc(100vh - var(--nav-h));height:calc(100dvh - var(--nav-h));touch-action:none;cursor:grab}
+#c.grabbing{cursor:grabbing}
+#c.over{cursor:pointer}
+#filters{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;gap:3px;padding-left:20px}
+.filter-btn{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;padding:9px 14px 9px 12px;background:rgba(2,2,10,.85);border:1px solid rgba(184,176,160,.15);border-left:2px solid transparent;color:var(--silver);cursor:pointer;transition:all .2s;opacity:.65;display:flex;align-items:center;gap:8px;backdrop-filter:blur(8px)}
+.filter-btn:hover,.filter-btn.on{opacity:1;border-left-color:var(--gold);color:var(--gold);border-color:rgba(212,170,106,.25)}
+.fb-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.filter-divider{height:1px;background:rgba(212,170,106,.1);margin:6px 14px 6px 12px}
+.filter-label{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.36em;color:var(--silver);opacity:.4;padding:4px 14px 4px 12px}
+#hud{position:fixed;bottom:0;left:0;right:0;z-index:90;padding:20px 40px 22px;background:linear-gradient(to top,rgba(2,2,10,.95),transparent);pointer-events:none}
+#hud a{pointer-events:auto}
+.hud-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.hud-stat{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.28em;color:var(--silver);opacity:.6;margin-bottom:4px}
+.hud-val{font-family:'Cinzel',serif;font-size:22px;color:var(--gold);line-height:1}
+.hud-instruction{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;color:var(--silver);opacity:.45;margin-top:4px}
+.hud-mid{text-align:center;flex:2}
+.hud-title{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.44em;color:var(--gold);opacity:.6}
+.hud-verse{font-size:16px;font-style:italic;color:var(--silver);opacity:.55;margin-top:4px}
+.hud-link{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;color:var(--gold);opacity:.8;text-decoration:none;border-bottom:1px solid rgba(201,169,110,.4)}
+#panel{position:fixed;right:-460px;top:calc(var(--nav-h) + 16px);bottom:110px;z-index:110;width:420px;transition:right .4s cubic-bezier(.22,1,.36,1);display:flex}
+#panel.open{right:20px}
+.panel-inner{background:rgba(2,2,10,.96);border:1px solid rgba(212,170,106,.2);border-right:3px solid var(--gold);padding:26px 26px 22px;backdrop-filter:blur(20px);position:relative;overflow-y:auto;width:100%}
+.panel-section{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.34em;margin-bottom:10px}
+.panel-bookname{font-family:'Cinzel',serif;font-size:24px;letter-spacing:.12em;margin-bottom:6px;line-height:1}
+.panel-booktype{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.16em;opacity:.75;line-height:1.6}
+.panel-divider{height:1px;background:linear-gradient(to right,rgba(212,170,106,.3),transparent);margin:16px 0}
+.panel-count{display:flex;align-items:baseline;gap:10px;margin-bottom:16px}
+.panel-count b{font-family:'Cinzel',serif;font-size:34px;font-weight:400;line-height:1}
+.panel-count span{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;color:var(--silver);opacity:.7}
+.prophecy-item{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid rgba(212,170,106,.1)}
+.prophecy-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.pi-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.pi-theme{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.2em}
+.pi-kind{font-family:'Cinzel',serif;font-size:8px;letter-spacing:.16em;padding:3px 6px;border:1px solid}
+.pi-kind.q{color:var(--christ);border-color:rgba(255,244,194,.45)}
+.pi-kind.t{color:var(--silver);border-color:rgba(184,176,160,.3);opacity:.85}
+.pi-refs{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.pi-refs a{font-family:'Cinzel',serif;font-size:12px;letter-spacing:.1em;text-decoration:none}
+.pi-refs a:hover{text-decoration:underline}
+.pi-ot{color:var(--cream);opacity:.85}
+.pi-arr{color:var(--gold);opacity:.6;font-size:12px}
+.pi-text{font-size:17px;font-style:italic;color:var(--cream);line-height:1.6}
+.pi-note{font-size:15px;color:var(--silver);line-height:1.5;margin-top:6px;padding-left:10px;border-left:2px solid rgba(201,169,110,.35)}
+.panel-close{position:absolute;top:12px;right:14px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;color:var(--silver);opacity:.6;cursor:pointer;padding:8px 10px;background:none;border:none}
+.panel-close:hover{opacity:1;color:var(--gold)}
+.panel-foot{font-size:14px;font-style:italic;color:var(--silver);opacity:.7;line-height:1.5;margin-top:18px}
+#christ-panel{position:fixed;bottom:120px;left:50%;transform:translateX(-50%);z-index:100;width:min(520px,92vw);text-align:center;transition:opacity .4s;pointer-events:none;opacity:0}
+#christ-panel.show{opacity:1}
+.cp-inner{background:rgba(2,2,10,.96);border:1px solid rgba(255,244,194,.25);padding:20px 28px;backdrop-filter:blur(20px)}
+.cp-label{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.4em;color:var(--christ);opacity:.75;margin-bottom:8px}
+.cp-name{font-family:'Cinzel',serif;font-size:26px;letter-spacing:.18em;color:var(--christ);margin-bottom:6px}
+.cp-verse{font-size:17px;font-style:italic;color:var(--cream);opacity:.85;line-height:1.55;margin-bottom:8px}
+.cp-stat{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;color:var(--gold);opacity:.75}
+#loading{position:fixed;inset:0;z-index:600;background:var(--void);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;transition:opacity .8s ease}
+#loading.fade{opacity:0;pointer-events:none}
+.loading-brand{font-family:'Cinzel',serif;font-size:28px;letter-spacing:.28em;color:var(--pure);text-align:center}
+.loading-brand span{display:block;font-size:11px;color:var(--gold);letter-spacing:.22em;margin-top:6px}
+.loading-bar-track{width:280px;max-width:70vw;height:1px;background:rgba(212,170,106,.15)}
+.loading-bar-fill{height:100%;background:var(--gold);width:0%;transition:width .3s ease}
+@media(max-width:820px){
+  #filters{top:calc(var(--nav-h) + 6px);transform:none;left:0;right:0;flex-direction:row;padding:0 10px 6px;overflow-x:auto;gap:4px;scrollbar-width:none}
+  #filters::-webkit-scrollbar{display:none}
+  .filter-btn{flex:0 0 auto;padding:9px 10px;font-size:9px;letter-spacing:.12em;border-left-width:1px}
+  .filter-btn.on{border-color:var(--gold)}
+  .filter-label{display:none}
+  .filter-divider{width:1px;height:auto;margin:4px 4px}
+  #hud{padding:14px 16px 14px}
+  .hud-side{display:none}
+  .hud-verse{font-size:14px}
+  #panel{right:0;left:0;width:auto;top:auto;bottom:-80vh;height:62vh;transition:bottom .4s cubic-bezier(.22,1,.36,1)}
+  #panel.open{right:0;bottom:0}
+  .panel-inner{border-right:none;border-top:3px solid var(--gold);padding:22px 18px 18px}
+  #christ-panel{bottom:96px}
+}
+</style>
+</head>
+<body>
+<div id="loading">
+  <div class="loading-brand">MILTHA <span>THE PROPHECY CONSTELLATION</span></div>
+  <div class="loading-bar-track"><div class="loading-bar-fill" id="load-bar"></div></div>
+</div>
+<nav class="miltha-nav" id="miltha-nav">
+  <a href="index.html" class="nav-brand">MILTHA <span>ܡܸܠܬ݂ܵܐ · THE WORD</span></a>
+  <ul class="nav-links">
+    <li><a href="daily.html">DAILY WORD</a></li>
+    <li><a href="knowledge.html">KNOWLEDGE ENGINE</a></li>
+    <li><a href="bible.html">BIBLE</a></li>
+    <li><a href="study.html">WORD BY WORD</a></li>
+    <li><a href="connections.html">CONNECTIONS</a></li>
+    <li><a href="history.html">HISTORY</a></li>
+    <li><a href="library.html">LIBRARY</a></li>
+    <li><a href="community.html">COMMUNITY</a></li>
+  </ul>
+  <div class="nav-right"><a href="contribute.html" class="nav-btn nav-contribute">✦ CONTRIBUTE</a></div>
+</nav>
+<canvas id="c" aria-label="A star map of Old Testament books, each joined to Jesus Christ by the prophecies it holds"></canvas>
+<div id="filters" role="group" aria-label="Filters">
+  <div class="filter-label">THEME</div>
+  <button class="filter-btn on" data-filter="all"><span class="fb-dot" style="background:var(--gold)"></span>ALL</button>
+  <button class="filter-btn" data-filter="birth"><span class="fb-dot" style="background:#88DDFF"></span>BIRTH</button>
+  <button class="filter-btn" data-filter="ministry"><span class="fb-dot" style="background:#88FFAA"></span>MINISTRY</button>
+  <button class="filter-btn" data-filter="death"><span class="fb-dot" style="background:#FF7777"></span>SUFFERING &amp; DEATH</button>
+  <button class="filter-btn" data-filter="resurrection"><span class="fb-dot" style="background:#FFDD66"></span>RISEN &amp; ASCENDED</button>
+  <button class="filter-btn" data-filter="kingship"><span class="fb-dot" style="background:#BB88FF"></span>KING &amp; PRIEST</button>
+  <div class="filter-divider"></div>
+  <div class="filter-label">SOURCE</div>
+  <button class="filter-btn" data-quoted="1"><span class="fb-dot" style="background:var(--christ)"></span>QUOTED IN THE NT</button>
+  <div class="filter-divider"></div>
+  <div class="filter-label">SECTION</div>
+  <button class="filter-btn on" data-sect="torah"><span class="fb-dot" style="background:var(--torah)"></span>THE LAW</button>
+  <button class="filter-btn on" data-sect="wisdom"><span class="fb-dot" style="background:var(--wisdom)"></span>THE PSALMS</button>
+  <button class="filter-btn on" data-sect="prophets"><span class="fb-dot" style="background:var(--prophets)"></span>THE PROPHETS</button>
+</div>
+<div id="hud">
+  <div class="hud-row">
+    <div class="hud-side">
+      <div class="hud-stat">PROPHECIES SHOWN</div>
+      <div class="hud-val" id="hud-count">40</div>
+      <div class="hud-instruction">DRAG TO TURN · SCROLL OR PINCH TO ZOOM</div>
+    </div>
+    <div class="hud-mid">
+      <div class="hud-title">THE PROPHECY CONSTELLATION</div>
+      <div class="hud-verse">“Known unto God are all his works from the beginning of the world.” — Acts 15:18</div>
+      <div style="margin-top:6px"><a class="hud-link" href="connections.html">SEE ALL 100,000+ CROSS-REFERENCES →</a></div>
+    </div>
+    <div class="hud-side" style="text-align:right">
+      <div class="hud-stat">ALL ROADS LEAD TO</div>
+      <div class="hud-val" style="color:var(--christ)">JESUS CHRIST</div>
+      <div class="hud-instruction">TAP A STAR TO OPEN · TAP AGAIN TO CLOSE</div>
+    </div>
+  </div>
+</div>
+<div id="panel" aria-live="polite">
+  <div class="panel-inner">
+    <button class="panel-close" id="panel-close">✕ CLOSE</button>
+    <div class="panel-section" id="p-sect"></div>
+    <div class="panel-bookname" id="p-name"></div>
+    <div class="panel-booktype" id="p-type"></div>
+    <div class="panel-divider"></div>
+    <div class="panel-count"><b id="p-count"></b><span id="p-countlabel"></span></div>
+    <div id="p-list"></div>
+    <div class="panel-foot">“Quoted in the NT” means a New Testament writer cites the passage as fulfilled in Christ. A “traditional link” is a connection Christians have long drawn that the New Testament does not quote directly. Dates are traditional dates and are debated.</div>
+  </div>
+</div>
+<div id="christ-panel">
+  <div class="cp-inner">
+    <div class="cp-label">THE FULFILMENT</div>
+    <div class="cp-name">JESUS CHRIST</div>
+    <div class="cp-verse">“All things must be fulfilled, which were written in the law of Moses, and in the prophets, and in the psalms, concerning me.”</div>
+    <div class="cp-stat">LUKE 24:44</div>
+  </div>
+</div>
+<script src="js/miltha.js"></script>
+<script src="js/account.js"></script>
+<script>
+/* Prophecy Constellation.
+   o / n = Old / New Testament reference ("book chapter:verse", MILTHA book ids). q = 1 when the New Testament
+   quotes or directly applies the passage; 0 for a traditional link. Text is the KJV (data/bible/kjv). */
+const PROPHECIES=[
+  {book:'Genesis',sect:'torah',theme:'birth',o:'genesis 3:15',n:'galatians 4:4',q:0,text:'Thy seed and her seed; it shall bruise thy head, and thou shalt bruise his heel.'},
+  {book:'Genesis',sect:'torah',theme:'birth',o:'genesis 12:3',n:'galatians 3:8',q:1,text:'In thee shall all families of the earth be blessed.'},
+  {book:'Genesis',sect:'torah',theme:'kingship',o:'genesis 49:10',n:'revelation 5:5',q:0,text:'The sceptre shall not depart from Judah, nor a lawgiver from between his feet, until Shiloh come.'},
+  {book:'Numbers',sect:'torah',theme:'birth',o:'numbers 24:17',n:'matthew 2:2',q:0,text:'There shall come a Star out of Jacob, and a Sceptre shall rise out of Israel.'},
+  {book:'Deuteronomy',sect:'torah',theme:'ministry',o:'deuteronomy 18:15',n:'acts 3:22',q:1,text:'The Lord thy God will raise up unto thee a Prophet from the midst of thee, of thy brethren, like unto me.'},
+  {book:'Psalms',sect:'wisdom',theme:'resurrection',o:'psalms 2:7',n:'acts 13:33',q:1,text:'Thou art my Son; this day have I begotten thee.'},
+  {book:'Psalms',sect:'wisdom',theme:'death',o:'psalms 22:1',n:'matthew 27:46',q:1,text:'My God, my God, why hast thou forsaken me?'},
+  {book:'Psalms',sect:'wisdom',theme:'death',o:'psalms 22:16',n:'john 20:25',q:0,text:'They pierced my hands and my feet.',note:'A famous original-language question: the standard Hebrew (Masoretic) text reads “like a lion, my hands and my feet,” while the Greek Septuagint reads “they pierced” (literally “dug”). Open it word by word to see both.'},
+  {book:'Psalms',sect:'wisdom',theme:'death',o:'psalms 22:18',n:'john 19:24',q:1,text:'They part my garments among them, and cast lots upon my vesture.'},
+  {book:'Psalms',sect:'wisdom',theme:'resurrection',o:'psalms 16:10',n:'acts 2:27',q:1,text:'Neither wilt thou suffer thine Holy One to see corruption.'},
+  {book:'Psalms',sect:'wisdom',theme:'resurrection',o:'psalms 68:18',n:'ephesians 4:8',q:1,text:'Thou hast ascended on high, thou hast led captivity captive.'},
+  {book:'Psalms',sect:'wisdom',theme:'kingship',o:'psalms 110:1',n:'matthew 22:44',q:1,text:'The Lord said unto my Lord, Sit thou at my right hand, until I make thine enemies thy footstool.'},
+  {book:'Psalms',sect:'wisdom',theme:'kingship',o:'psalms 110:4',n:'hebrews 5:6',q:1,text:'Thou art a priest for ever after the order of Melchizedek.'},
+  {book:'Psalms',sect:'wisdom',theme:'kingship',o:'psalms 45:6',n:'hebrews 1:8',q:1,text:'Thy throne, O God, is for ever and ever.'},
+  {book:'Psalms',sect:'wisdom',theme:'ministry',o:'psalms 118:22',n:'matthew 21:42',q:1,text:'The stone which the builders refused is become the head stone of the corner.'},
+  {book:'Psalms',sect:'wisdom',theme:'death',o:'psalms 41:9',n:'john 13:18',q:1,text:'Mine own familiar friend, in whom I trusted, which did eat of my bread, hath lifted up his heel against me.'},
+  {book:'Psalms',sect:'wisdom',theme:'ministry',o:'psalms 69:9',n:'john 2:17',q:1,text:'The zeal of thine house hath eaten me up.'},
+  {book:'Psalms',sect:'wisdom',theme:'birth',o:'psalms 72:10',n:'matthew 2:11',q:0,text:'The kings of Sheba and Seba shall offer gifts.'},
+  {book:'Isaiah',sect:'prophets',theme:'birth',o:'isaiah 7:14',n:'matthew 1:23',q:1,text:'Behold, a virgin shall conceive, and bear a son, and shall call his name Immanuel.'},
+  {book:'Isaiah',sect:'prophets',theme:'birth',o:'isaiah 9:6',n:'luke 1:32',q:0,text:'For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder.'},
+  {book:'Isaiah',sect:'prophets',theme:'kingship',o:'isaiah 11:10',n:'romans 15:12',q:1,text:'There shall be a root of Jesse, which shall stand for an ensign of the people; to it shall the Gentiles seek.'},
+  {book:'Isaiah',sect:'prophets',theme:'ministry',o:'isaiah 40:3',n:'mark 1:3',q:1,text:'The voice of him that crieth in the wilderness, Prepare ye the way of the Lord.'},
+  {book:'Isaiah',sect:'prophets',theme:'ministry',o:'isaiah 61:1',n:'luke 4:18',q:1,text:'The Spirit of the Lord God is upon me; because the Lord hath anointed me to preach good tidings unto the meek.'},
+  {book:'Isaiah',sect:'prophets',theme:'death',o:'isaiah 53:3',n:'john 1:11',q:0,text:'He is despised and rejected of men; a man of sorrows, and acquainted with grief.'},
+  {book:'Isaiah',sect:'prophets',theme:'death',o:'isaiah 53:5',n:'1peter 2:24',q:1,text:'He was wounded for our transgressions, he was bruised for our iniquities … and with his stripes we are healed.'},
+  {book:'Isaiah',sect:'prophets',theme:'death',o:'isaiah 53:7',n:'acts 8:32',q:1,text:'He is brought as a lamb to the slaughter, and as a sheep before her shearers is dumb, so he openeth not his mouth.'},
+  {book:'Isaiah',sect:'prophets',theme:'death',o:'isaiah 53:9',n:'matthew 27:57',q:0,text:'He made his grave with the wicked, and with the rich in his death.'},
+  {book:'Isaiah',sect:'prophets',theme:'death',o:'isaiah 53:12',n:'luke 22:37',q:1,text:'He was numbered with the transgressors; and he bare the sin of many.'},
+  {book:'Micah',sect:'prophets',theme:'birth',o:'micah 5:2',n:'matthew 2:6',q:1,text:'But thou, Beth-lehem Ephratah … out of thee shall he come forth unto me that is to be ruler in Israel; whose goings forth have been from of old, from everlasting.'},
+  {book:'Zechariah',sect:'prophets',theme:'ministry',o:'zechariah 9:9',n:'matthew 21:5',q:1,text:'Behold, thy King cometh unto thee … lowly, and riding upon an ass.'},
+  {book:'Zechariah',sect:'prophets',theme:'death',o:'zechariah 11:12',n:'matthew 27:9',q:1,text:'So they weighed for my price thirty pieces of silver.',note:'Matthew names “Jeremy the prophet”; the words are closest to Zechariah 11:12–13, with Jeremiah’s field purchase (Jeremiah 32) also in view.'},
+  {book:'Zechariah',sect:'prophets',theme:'death',o:'zechariah 12:10',n:'john 19:37',q:1,text:'They shall look upon me whom they have pierced.'},
+  {book:'Zechariah',sect:'prophets',theme:'death',o:'zechariah 13:7',n:'matthew 26:31',q:1,text:'Smite the shepherd, and the sheep shall be scattered.'},
+  {book:'Malachi',sect:'prophets',theme:'ministry',o:'malachi 3:1',n:'matthew 11:10',q:1,text:'Behold, I will send my messenger, and he shall prepare the way before me.'},
+  {book:'Daniel',sect:'prophets',theme:'kingship',o:'daniel 7:13',n:'matthew 26:64',q:1,text:'One like the Son of man came with the clouds of heaven.'},
+  {book:'Daniel',sect:'prophets',theme:'ministry',o:'daniel 9:25',n:'mark 1:15',q:0,text:'From the going forth of the commandment to restore and to build Jerusalem unto the Messiah the Prince shall be seven weeks, and threescore and two weeks.',note:'Many read the sixty-nine “weeks” as weeks of years reaching to the time of Christ; how they are counted, and when they begin and end, is debated.'},
+  {book:'Hosea',sect:'prophets',theme:'birth',o:'hosea 11:1',n:'matthew 2:15',q:1,text:'When Israel was a child, then I loved him, and called my son out of Egypt.'},
+  {book:'Jeremiah',sect:'prophets',theme:'birth',o:'jeremiah 31:15',n:'matthew 2:18',q:1,text:'Rahel weeping for her children refused to be comforted for her children, because they were not.'},
+  {book:'Jeremiah',sect:'prophets',theme:'kingship',o:'jeremiah 23:5',n:'luke 1:32',q:0,text:'I will raise unto David a righteous Branch, and a King shall reign and prosper.'},
+  {book:'Ezekiel',sect:'prophets',theme:'kingship',o:'ezekiel 37:24',n:'john 10:16',q:0,text:'David my servant shall be king over them; and they all shall have one shepherd.'},
+  {book:'Jonah',sect:'prophets',theme:'resurrection',o:'jonah 1:17',n:'matthew 12:40',q:1,text:'Jonah was in the belly of the fish three days and three nights.'},
+];
+const WRITTEN={Genesis:'c. 1446–1406 BC',Numbers:'c. 1446–1406 BC',Deuteronomy:'c. 1406 BC',Psalms:'c. 1000–450 BC (David and others)',Isaiah:'c. 740–680 BC',Micah:'c. 735–700 BC',Hosea:'c. 755–715 BC',Jonah:'c. 760 BC',Jeremiah:'c. 627–580 BC',Ezekiel:'c. 593–570 BC',Daniel:'c. 605–530 BC',Zechariah:'c. 520–480 BC',Malachi:'c. 430 BC'};
+const BOOKNAME={'1peter':'1 Peter'};
+function refLabel(r){const [b,cv]=r.split(' ');const n=BOOKNAME[b]||b[0].toUpperCase()+b.slice(1);return (n==='Psalms'?'Psalm':n)+' '+cv;}
+function refHash(r){const [b,cv]=r.split(' ');const [c,v]=cv.split(':');return `${b}/${c}/${v}`;}
+
+const SECT_COLORS={torah:'#5AFF8A',wisdom:'#FFD966',prophets:'#FF6B6B'};
+const SECT_NAMES={torah:'THE LAW',wisdom:'THE PSALMS',prophets:'THE PROPHETS'};
+const THEME_COLORS={birth:'#88DDFF',ministry:'#88FFAA',death:'#FF7777',resurrection:'#FFDD66',kingship:'#BB88FF'};
+const THEME_NAMES={birth:'BIRTH',ministry:'MINISTRY',death:'SUFFERING & DEATH',resurrection:'RISEN & ASCENDED',kingship:'KING & PRIEST'};
+
+const BOOKS={};
+PROPHECIES.forEach(p=>{(BOOKS[p.book]||(BOOKS[p.book]={name:p.book,sect:p.sect,prophecies:[]})).prophecies.push(p);});
+const BOOK_LIST=Object.values(BOOKS);
+
+const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');
+let W,H,cx,cy,dpr=1,phone=false;
+function resize(){
+  dpr=Math.min(window.devicePixelRatio||1,2);
+  const r=canvas.getBoundingClientRect();W=r.width;H=r.height;phone=W<820;
+  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  cx=W/2;cy=H*(phone?.46:.47);
+}
+let camRotX=-.28,camRotY=.12,camZoom=1,targetRotX=-.28,targetRotY=.12,targetZoom=1;
+let activeFilter='all',quotedOnly=false,activeSects=new Set(['torah','wisdom','prophets']);
+let hoveredStar=null,selectedStar=null,hoveredChrist=false,time=0;
+let stars=[],dustStars=[],particles=[],christStar=null;
+
+function rotY(x,z,a){return{x:x*Math.cos(a)-z*Math.sin(a),z:x*Math.sin(a)+z*Math.cos(a)};}
+function rotX(y,z,a){return{y:y*Math.cos(a)-z*Math.sin(a),z:y*Math.sin(a)+z*Math.cos(a)};}
+function project3D(x3,y3,z3){
+  const ry=rotY(x3,z3,camRotY),rx=rotX(y3,ry.z,camRotX);
+  const fov=900*camZoom,s=fov/(fov+rx.z+600);
+  return{x:cx+ry.x*s,y:cy+rx.y*s,scale:s,depth:rx.z};
+}
+function buildScene(){
+  const R=Math.min(W,H)*(phone?.4:.38),ys=phone?1.25:.8;
+  stars=BOOK_LIST.map((book,i)=>{
+    const phi=Math.acos(1-2*(i+.5)/BOOK_LIST.length),theta=Math.PI*(1+Math.sqrt(5))*(i+.5);
+    let x3=R*Math.sin(phi)*Math.cos(theta),y3=R*Math.sin(phi)*Math.sin(theta)*ys,z3=R*Math.cos(phi)*.5;
+    if(book.sect==='prophets'){x3*=1.08;y3*=1.04;}
+    if(book.sect==='wisdom'){x3*=.88;y3*=.88;}
+    const old=stars.find(s=>s.name===book.name);
+    return{...book,x3,y3,z3,baseSize:(phone?7:9)+book.prophecies.length*(phone?2.2:3.2),color:SECT_COLORS[book.sect],
+      twOff:old?old.twOff:Math.random()*Math.PI*2,twSpd:old?old.twSpd:.4+Math.random()*.6,pulOff:old?old.pulOff:Math.random()*Math.PI*2,sx:0,sy:0,ssc:1,depth:0};
+  });
+  if(selectedStar)selectedStar=stars.find(s=>s.name===selectedStar.name)||null;
+  christStar={x3:R*.02,y3:-R*.04,z3:-R*.18,sx:0,sy:0,ssc:1,depth:0};
+  dustStars=[];
+  for(let i=0;i<(phone?350:700);i++){
+    const r2=Math.min(W,H)*(.5+Math.random()*.9),a2=Math.random()*Math.PI*2,v=Math.random()*Math.PI-Math.PI/2;
+    dustStars.push({x3:r2*Math.cos(v)*Math.cos(a2),y3:r2*Math.sin(v),z3:r2*Math.cos(v)*Math.sin(a2),r:.4+Math.random()*1.1,a:.06+Math.random()*.2,ph:Math.random()*Math.PI*2,spd:.003+Math.random()*.007,sx:0,sy:0});
+  }
+  particles=[];
+  for(let i=0;i<(phone?80:150);i++){const si=Math.floor(Math.random()*stars.length);particles.push({si,t:Math.random(),spd:.0006+Math.random()*.0016,sz:1+Math.random()*1.8,op:0,col:stars[si].color});}
+}
+function getVisible(book){return book.prophecies.filter(p=>activeSects.has(p.sect)&&(activeFilter==='all'||p.theme===activeFilter)&&(!quotedOnly||p.q));}
+function isVisible(star){return getVisible(star).length>0;}
+
+document.querySelectorAll('[data-filter]').forEach(btn=>btn.onclick=()=>{activeFilter=btn.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('on',b===btn));changed();});
+document.querySelector('[data-quoted]').onclick=e=>{quotedOnly=!quotedOnly;e.currentTarget.classList.toggle('on',quotedOnly);changed();};
+document.querySelectorAll('[data-sect]').forEach(btn=>btn.onclick=()=>{const s=btn.dataset.sect;if(activeSects.has(s))activeSects.delete(s);else activeSects.add(s);btn.classList.toggle('on',activeSects.has(s));changed();});
+function changed(){
+  let c=0;stars.forEach(s=>c+=getVisible(s).length);
+  document.getElementById('hud-count').textContent=c;
+  if(selectedStar){if(isVisible(selectedStar))showPanel(selectedStar);else closePanel();}
+}
+
+const hc={};
+function rgba(hex,a){const k=hex+a;if(hc[k])return hc[k];const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return hc[k]=`rgba(${r},${g},${b},${a})`;}
+
+function draw(){
+  time+=.016;
+  camRotX+=(targetRotX-camRotX)*.055;camRotY+=(targetRotY-camRotY)*.055;camZoom+=(targetZoom-camZoom)*.075;
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const bg=ctx.createRadialGradient(cx,cy*.8,0,cx,cy,Math.max(W,H)*.85);
+  bg.addColorStop(0,'#0A091A');bg.addColorStop(.4,'#05050E');bg.addColorStop(1,'#02020A');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  [{x:.45,y:.38,r:.5,c:'rgba(60,30,10,'},{x:.62,y:.62,r:.4,c:'rgba(15,25,70,'},{x:.28,y:.68,r:.42,c:'rgba(35,15,55,'},{x:.8,y:.3,r:.35,c:'rgba(15,45,30,'}].forEach(n=>{
+    const gx=cx+(n.x-.5)*W+Math.sin(time*.025+n.x*4)*W*.015,gy=cy+(n.y-.5)*H+Math.cos(time*.02+n.y*4)*H*.012;
+    const g=ctx.createRadialGradient(gx,gy,0,gx,gy,Math.min(W,H)*n.r);
+    g.addColorStop(0,n.c+'.09)');g.addColorStop(.4,n.c+'.04)');g.addColorStop(1,n.c+'0)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  });
+  dustStars.forEach(s=>{const p=project3D(s.x3,s.y3,s.z3);s.sx=p.x;s.sy=p.y;});
+  stars.forEach(s=>{const p=project3D(s.x3,s.y3,s.z3);s.sx=p.x;s.sy=p.y;s.ssc=p.scale;s.depth=p.depth;});
+  {const p=project3D(christStar.x3,christStar.y3,christStar.z3);christStar.sx=p.x;christStar.sy=p.y;christStar.ssc=p.scale;christStar.depth=p.depth;}
+  const all=[...stars,christStar].sort((a,b)=>b.depth-a.depth);
+  dustStars.forEach(s=>{const a=s.a*(.6+.4*Math.sin(time*s.spd*60+s.ph));ctx.beginPath();ctx.arc(s.sx,s.sy,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${a})`;ctx.fill();});
+  for(let i=0;i<stars.length;i++){
+    const a=stars[i];if(!isVisible(a))continue;
+    for(let j=i+1;j<stars.length;j++){
+      const b=stars[j];if(!isVisible(b))continue;
+      const dx=a.sx-b.sx,dy=a.sy-b.sy,d=Math.sqrt(dx*dx+dy*dy);if(d>200)continue;
+      ctx.beginPath();ctx.moveTo(a.sx,a.sy);ctx.lineTo(b.sx,b.sy);
+      ctx.strokeStyle=`rgba(212,170,106,${(.04+.02*Math.sin(time*.35+(i+j)))*(200-d)/200})`;ctx.lineWidth=.5;ctx.stroke();
+    }
+  }
+  particles.forEach(p=>{
+    const star=stars[p.si];if(!isVisible(star)){p.op=0;return;}
+    p.t+=p.spd;if(p.t>1){p.t=0;}
+    p.op=p.t<.15?p.t/.15:p.t>.78?(1-p.t)/.22:1;
+    const px=star.sx+(christStar.sx-star.sx)*p.t,py=star.sy+(christStar.sy-star.sy)*p.t;
+    ctx.beginPath();ctx.arc(px,py,p.sz*.7,0,Math.PI*2);ctx.fillStyle=rgba(p.col,+(p.op*.5).toFixed(2));ctx.fill();
+  });
+  stars.forEach(star=>{
+    if(!isVisible(star))return;
+    const vpc=getVisible(star).length,isHov=star===hoveredStar||star===selectedStar;
+    const baseA=isHov?.30:.09,pm=.05*Math.sin(time*1.1+star.pulOff),rc=Math.min(3,Math.max(1,Math.floor(vpc/3)));
+    for(let r=0;r<rc;r++){
+      const off=(r-rc/2+.5)*3.5,sg=star.sx+off,sg2=star.sy,eg=christStar.sx,eg2=christStar.sy;
+      const mx=(sg+eg)/2+Math.sin(time*.28+r+star.twOff)*9,my=(sg2+eg2)/2+Math.cos(time*.22+r)*7;
+      const rg=ctx.createLinearGradient(sg,sg2,eg,eg2),a=baseA+pm;
+      rg.addColorStop(0,rgba(star.color,0));rg.addColorStop(.12,rgba(star.color,+(a*.55).toFixed(3)));
+      rg.addColorStop(.55,rgba(star.color,+a.toFixed(3)));rg.addColorStop(1,'rgba(255,244,194,'+(a*.65)+')');
+      ctx.beginPath();ctx.moveTo(sg,sg2);ctx.quadraticCurveTo(mx,my,eg,eg2);
+      ctx.strokeStyle=rg;ctx.lineWidth=isHov?2:.85;ctx.stroke();
+    }
+  });
+  all.forEach(o=>o===christStar?drawChrist():drawStar(o));
+  const vig=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*.7);
+  vig.addColorStop(0,'rgba(0,0,0,0)');vig.addColorStop(.65,'rgba(0,0,0,.04)');vig.addColorStop(1,'rgba(0,0,0,.5)');
+  ctx.fillStyle=vig;ctx.fillRect(0,0,W,H);
+  requestAnimationFrame(draw);
+}
+function drawStar(star){
+  const vis=isVisible(star),{sx,sy,ssc}=star,pc=getVisible(star).length;
+  const isHov=star===hoveredStar,isSel=star===selectedStar;
+  const tw=1+.08*Math.sin(time*star.twSpd+star.twOff);
+  const r=star.baseSize*ssc*(vis?1:.2)*tw*(isHov||isSel?1.4:1);
+  const al=vis?(isHov||isSel?1:.7):.15,col=star.color;
+  if(vis){const gr=r*(isHov?8:5.5),g=ctx.createRadialGradient(sx,sy,0,sx,sy,gr);
+    g.addColorStop(0,rgba(col,+(.14*al).toFixed(3)));g.addColorStop(.3,rgba(col,+(.06*al).toFixed(3)));g.addColorStop(1,rgba(col,0));
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(sx,sy,gr,0,Math.PI*2);ctx.fill();}
+  if(vis&&(r>8||isHov||isSel)){
+    const sl=r*(isHov?5.5:3.8),sa=+(al*(.22+.08*Math.sin(time*1.2+star.twOff))).toFixed(3);
+    [[0,1],[1,0],[.707,.707],[-.707,.707]].forEach(([dx,dy])=>{
+      const sg=ctx.createLinearGradient(sx-dx*sl,sy-dy*sl,sx+dx*sl,sy+dy*sl);
+      sg.addColorStop(0,rgba(col,0));sg.addColorStop(.5,rgba(col,sa));sg.addColorStop(1,rgba(col,0));
+      ctx.beginPath();ctx.moveTo(sx-dx*sl,sy-dy*sl);ctx.lineTo(sx+dx*sl,sy+dy*sl);ctx.strokeStyle=sg;ctx.lineWidth=.9;ctx.stroke();
+    });
+  }
+  const cg=ctx.createRadialGradient(sx,sy,0,sx,sy,Math.max(r,.1));
+  cg.addColorStop(0,'rgba(255,255,255,'+al+')');cg.addColorStop(.3,rgba(col,al));cg.addColorStop(1,rgba(col,+(al*.25).toFixed(3)));
+  ctx.fillStyle=cg;ctx.beginPath();ctx.arc(sx,sy,Math.max(r,.1),0,Math.PI*2);ctx.fill();
+  if(isSel){
+    ctx.beginPath();ctx.arc(sx,sy,r*2.6,0,Math.PI*2);ctx.strokeStyle=rgba(col,.35);ctx.lineWidth=1;ctx.stroke();
+    for(let i=0;i<6;i++){const a=time*.85+i*Math.PI/3;ctx.beginPath();ctx.arc(sx,sy,r*2.6,a,a+.35);ctx.strokeStyle=rgba(col,.85);ctx.lineWidth=1.5;ctx.stroke();}
+  }
+  if(vis){
+    const fs=Math.max(10,Math.min(13,r*.75));
+    ctx.font=`${isSel||isHov?'600 ':''}${fs}px Cinzel,serif`;ctx.textAlign='center';
+    ctx.fillStyle=rgba(col,+(al*.88).toFixed(3));
+    ctx.fillText(star.name.toUpperCase(),sx,sy+r*2.3+13);
+    if(isHov||isSel){ctx.font=`${fs*.8}px Cinzel,serif`;ctx.fillStyle='rgba(212,170,106,.6)';ctx.fillText(pc+' PROPHEC'+(pc!==1?'IES':'Y'),sx,sy+r*2.3+28);}
+  }
+}
+function drawChrist(){
+  const{sx,sy,ssc}=christStar,pl=1+.06*Math.sin(time*2.2),r=(phone?20:26)*ssc*pl*(hoveredChrist?1.3:1);
+  const cr=r*13,corona=ctx.createRadialGradient(sx,sy,0,sx,sy,cr);
+  corona.addColorStop(0,'rgba(255,244,194,.2)');corona.addColorStop(.12,'rgba(255,220,120,.08)');corona.addColorStop(.35,'rgba(255,200,80,.03)');corona.addColorStop(1,'rgba(255,200,80,0)');
+  ctx.fillStyle=corona;ctx.beginPath();ctx.arc(sx,sy,cr,0,Math.PI*2);ctx.fill();
+  for(let i=0;i<8;i++){
+    const a=i*Math.PI/4,sl=r*(i%2===0?9:5.5)*(1+.05*Math.sin(time*1.6+i)),dx=Math.cos(a+time*.08),dy=Math.sin(a+time*.08);
+    const sg=ctx.createLinearGradient(sx-dx*sl,sy-dy*sl,sx+dx*sl,sy+dy*sl);
+    sg.addColorStop(0,'rgba(255,244,194,0)');sg.addColorStop(.47,'rgba(255,255,255,0)');sg.addColorStop(.5,'rgba(255,255,255,.55)');sg.addColorStop(.53,'rgba(255,255,255,0)');sg.addColorStop(1,'rgba(255,244,194,0)');
+    ctx.beginPath();ctx.moveTo(sx-dx*sl,sy-dy*sl);ctx.lineTo(sx+dx*sl,sy+dy*sl);ctx.strokeStyle=sg;ctx.lineWidth=i%2===0?1.6:.9;ctx.stroke();
+  }
+  [1.85,2.8].forEach((m,ri)=>{
+    ctx.beginPath();ctx.arc(sx,sy,r*m,0,Math.PI*2);ctx.strokeStyle='rgba(255,244,194,.1)';ctx.lineWidth=.8;ctx.stroke();
+    const k=ri===0?8:5;for(let i=0;i<k;i++){const a=time*(ri===0?.6:.4)+i*Math.PI*2/k;ctx.beginPath();ctx.arc(sx,sy,r*m,a,a+.3);ctx.strokeStyle='rgba(255,244,194,.55)';ctx.lineWidth=1.4;ctx.stroke();}
+  });
+  const cg=ctx.createRadialGradient(sx,sy,0,sx,sy,r);
+  cg.addColorStop(0,'#FFFFFF');cg.addColorStop(.25,'#FFFEF0');cg.addColorStop(.65,'#FFE890');cg.addColorStop(1,'rgba(255,200,80,.45)');
+  ctx.fillStyle=cg;ctx.beginPath();ctx.arc(sx,sy,r,0,Math.PI*2);ctx.fill();
+  const fs=Math.max(phone?12:13,r*.52);
+  ctx.font=`700 ${fs}px Cinzel,serif`;ctx.textAlign='center';ctx.fillStyle='rgba(255,244,194,.92)';
+  ctx.fillText('JESUS CHRIST',sx,sy+r+24);
+  if(!phone){ctx.font=`${fs*.72}px Cinzel,serif`;ctx.fillStyle='rgba(255,244,194,.55)';ctx.fillText('THE FULFILMENT OF THE PROPHECIES',sx,sy+r+42);}
+}
+function hit(mx,my){
+  if(Math.hypot(mx-christStar.sx,my-christStar.sy)<44*christStar.ssc)return{type:'christ'};
+  let best=null,bd=Infinity;
+  stars.forEach(s=>{if(!isVisible(s))return;const d=Math.hypot(mx-s.sx,my-s.sy),r=s.baseSize*s.ssc*1.9+(phone?22:18);if(d<r&&d<bd){bd=d;best=s;}});
+  return best?{type:'star',star:best}:null;
+}
+
+/* pointer: drag to turn, tap/click to open, wheel/pinch to zoom */
+const pts=new Map();let downX=0,downY=0,lastX=0,lastY=0,moved=false,pinch0=0,zoom0=1;
+function local(e){const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+canvas.addEventListener('pointerdown',e=>{
+  canvas.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===1){downX=lastX=e.clientX;downY=lastY=e.clientY;moved=false;}
+  if(pts.size===2){const [a,b]=[...pts.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1]);zoom0=targetZoom;moved=true;}
+});
+canvas.addEventListener('pointermove',e=>{
+  if(pts.has(e.pointerId))pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch0)targetZoom=Math.max(.38,Math.min(2.6,zoom0*d/pinch0));return;}
+  if(pts.size===1){
+    if(Math.abs(e.clientX-downX)>5||Math.abs(e.clientY-downY)>5)moved=true;
+    if(moved){targetRotY+=(e.clientX-lastX)*.0042;targetRotX=Math.max(-.88,Math.min(.18,targetRotX+(e.clientY-lastY)*.003));canvas.classList.add('grabbing');}
+    lastX=e.clientX;lastY=e.clientY;return;
+  }
+  if(e.pointerType!=='mouse')return;
+  const [mx,my]=local(e),h=hit(mx,my);
+  hoveredStar=h&&h.type==='star'?h.star:null;hoveredChrist=!!(h&&h.type==='christ');
+  canvas.classList.toggle('over',!!(hoveredStar||hoveredChrist));
+  document.getElementById('christ-panel').classList.toggle('show',hoveredChrist&&!selectedStar);
+});
+function up(e){
+  const wasTap=pts.size===1&&!moved;pts.delete(e.pointerId);canvas.classList.remove('grabbing');
+  if(pts.size<2)pinch0=0;
+  if(!wasTap)return;
+  const [mx,my]=local(e),h=hit(mx,my);
+  if(h&&h.type==='star'){if(selectedStar===h.star)closePanel();else showPanel(h.star);}
+  else if(h&&h.type==='christ'){closePanel();const cp=document.getElementById('christ-panel');cp.classList.add('show');if(e.pointerType!=='mouse')setTimeout(()=>cp.classList.remove('show'),4000);}
+  else closePanel();
+}
+canvas.addEventListener('pointerup',up);
+canvas.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);pinch0=0;});
+canvas.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pts.size){hoveredStar=null;hoveredChrist=false;document.getElementById('christ-panel').classList.remove('show');}});
+canvas.addEventListener('wheel',e=>{e.preventDefault();targetZoom=Math.max(.38,Math.min(2.6,targetZoom-e.deltaY*.001));},{passive:false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();});
+
+function showPanel(star){
+  selectedStar=star;
+  document.getElementById('christ-panel').classList.remove('show');
+  const vp=getVisible(star),q=vp.filter(p=>p.q).length;
+  const set=(id,t,c)=>{const el=document.getElementById(id);el.textContent=t;if(c)el.style.color=c;};
+  set('p-sect',SECT_NAMES[star.sect],star.color);
+  set('p-name',star.name.toUpperCase(),star.color);
+  set('p-type','TRADITIONAL DATE '+(WRITTEN[star.name]||'').toUpperCase(),star.color);
+  set('p-count',vp.length,star.color);
+  set('p-countlabel',`PROPHEC${vp.length===1?'Y':'IES'} OF THE MESSIAH · ${q} QUOTED IN THE NT`);
+  const list=document.getElementById('p-list');list.innerHTML='';
+  vp.forEach(pr=>{
+    const d=document.createElement('div');d.className='prophecy-item';
+    d.innerHTML=`<div class="pi-top"><span class="pi-theme" style="color:${THEME_COLORS[pr.theme]}">${THEME_NAMES[pr.theme]}</span><span class="pi-kind ${pr.q?'q':'t'}">${pr.q?'QUOTED IN THE NT':'TRADITIONAL LINK'}</span></div>
+      <div class="pi-refs"><a class="pi-ot" href="study.html#${refHash(pr.o)}" title="Study word by word">${refLabel(pr.o)}</a><span class="pi-arr">→</span><a href="study.html#${refHash(pr.n)}" style="color:${star.color}" title="Study word by word">${refLabel(pr.n)}</a></div>
+      <div class="pi-text">“${pr.text}”</div>${pr.note?`<div class="pi-note">${pr.note}</div>`:''}`;
+    list.appendChild(d);
+  });
+  document.querySelector('#panel .panel-inner').scrollTop=0;
+  document.getElementById('panel').classList.add('open');
+}
+function closePanel(){document.getElementById('panel').classList.remove('open');selectedStar=null;}
+document.getElementById('panel-close').onclick=closePanel;
+
+/* start */
+const lb=document.getElementById('load-bar'),lel=document.getElementById('loading');
+let rt=0;
+window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{resize();buildScene();},120);});
+resize();buildScene();changed();
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{
+  lb.style.width='100%';draw();
+  setTimeout(()=>{lel.classList.add('fade');setTimeout(()=>lel.style.display='none',900);},450);
+});
+</script>
+</body>
+</html>
