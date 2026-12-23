@@ -133,8 +133,8 @@ footer.miltha-footer{padding:38px 48px;border-top:1px solid var(--ash);display:f
   footer.miltha-footer{padding:26px 20px;flex-direction:column;text-align:center}
 }
 
-/* Below 1024px the section links move into a MENU button (added by js/miltha.js) */
-@media(max-width:1024px){
+/* Below 1120px the section links move into a MENU button (added by js/miltha.js) */
+@media(max-width:1119px){
   .nav-links{display:none}
   .nav-menu-btn{display:inline-block}
   .nav-right .nav-contribute{padding:9px 10px;font-size:10px;letter-spacing:.1em}

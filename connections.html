@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connections — Every Cross-Reference in the Bible — MILTHA</title>
+<!-- share -->
+<meta name="description" content="See more than 100,000 cross-references tie the whole Bible together, from Genesis to Revelation. Touch any chapter to see where it reaches, read the verses, and study them in Hebrew and Greek.">
+<link rel="canonical" href="https://miltha.org/connections.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MILTHA">
+<meta property="og:title" content="Connections — Every Cross-Reference in the Bible — MILTHA">
+<meta property="og:description" content="See more than 100,000 cross-references tie the whole Bible together, from Genesis to Revelation.">
+<meta property="og:url" content="https://miltha.org/connections.html">
+<meta property="og:image" content="https://miltha.org/img/miltha-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MILTHA — The Word, as it was spoken. Hebrew · Greek · Aramaic">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0A0A0F">
+<!-- /share -->
+<link rel="stylesheet" href="css/miltha.css">
+<style>
+.cx-hero{padding:40px 24px 22px}
+.cx-stats{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+.cx-stat b{display:block;font-family:'Cinzel',serif;font-size:26px;color:var(--gold);font-weight:400;line-height:1}
+.cx-stat span{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.24em;color:var(--cream);opacity:.6}
+.cx-wrap{max-width:1680px;margin:0 auto;padding:18px 24px 40px;position:relative;z-index:1}
+.cx-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.cx-tools form{display:flex;gap:6px;flex:1 1 260px;min-width:220px}
+.cx-in,.cx-sel{background:var(--stone);border:1px solid var(--ash2);color:var(--cream);min-height:44px}
+.cx-in{flex:1;min-width:0;padding:0 14px;font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--white);outline:none}
+.cx-in:focus,.cx-sel:focus{border-color:var(--gold);outline:none}
+.cx-sel{font-family:'Cinzel',serif;font-size:12px;letter-spacing:.1em;padding:0 10px}
+.cx-btn{font-family:'Cinzel',serif;font-size:12px;letter-spacing:.16em;min-height:44px;padding:0 16px;background:none;border:1px solid var(--ash2);color:var(--cream);cursor:pointer;white-space:nowrap}
+.cx-btn:hover{border-color:var(--gold);color:var(--gold)}
+.cx-btn.gold{background:var(--gold);border-color:var(--gold);color:var(--black);font-weight:600}
+.cx-btn.gold:hover{background:var(--pure);border-color:var(--pure);color:var(--black)}
+.cx-chips{display:flex;flex-wrap:wrap;gap:4px}
+.cx-chip{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.12em;min-height:44px;padding:0 12px;border:1px solid var(--ash2);background:none;color:var(--cream);cursor:pointer;opacity:.8}
+.cx-chip:hover{opacity:1;border-color:var(--gold);color:var(--gold)}
+.cx-chip.on{opacity:1;background:rgba(201,169,110,.14);border-color:var(--gold);color:var(--gold)}
+.cx-main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;align-items:start}
+.cx-chart{position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.cx-chart canvas{display:block;width:100%}
+#cx-base{transition:opacity .35s ease}
+#cx-base.dim{opacity:.2}
+#cx-over{position:absolute;left:0;top:0;pointer-events:none}
+.cx-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:12px;letter-spacing:.3em;color:var(--gold);opacity:.7}
+.cx-tip{position:absolute;pointer-events:none;background:rgba(10,10,15,.95);border:1px solid rgba(201,169,110,.4);padding:8px 12px;font-family:'Cinzel',serif;font-size:12px;letter-spacing:.12em;color:var(--pure);white-space:nowrap;transform:translate(-50%,-110%);display:none;z-index:3}
+.cx-tip small{display:block;font-size:10px;color:var(--gold);letter-spacing:.16em;margin-top:3px}
+.cx-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;align-items:center}
+.cx-leg{display:flex;align-items:center;gap:7px;background:none;border:none;color:var(--cream);font-family:'Cinzel',serif;font-size:11px;letter-spacing:.14em;cursor:pointer;opacity:.75;padding:6px 0;min-height:32px}
+.cx-leg:hover,.cx-leg.on{opacity:1;color:var(--pure)}
+.cx-leg i{width:18px;height:3px;display:inline-block}
+.cx-hint{font-size:16px;font-style:italic;color:var(--cream);opacity:.6;margin-top:6px}
+/* panel */
+.cx-panel{background:var(--parchment);border:1px solid var(--ash);border-top:2px solid var(--gold);max-height:calc(100vh - var(--nav-h) - 30px);overflow-y:auto;position:sticky;top:calc(var(--nav-h) + 14px)}
+.cx-ph{padding:18px 20px 14px;border-bottom:1px solid var(--ash);position:sticky;top:0;background:var(--parchment);z-index:2}
+.cx-ph-sect{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.3em;margin-bottom:6px}
+.cx-ph-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cx-ph-title h2{font-family:'Cinzel',serif;font-weight:400;font-size:24px;letter-spacing:.12em;color:var(--pure)}
+.cx-arrows{display:flex;gap:4px}
+.cx-arrows button{min-width:44px;min-height:40px;background:none;border:1px solid var(--ash2);color:var(--cream);font-size:16px;cursor:pointer}
+.cx-arrows button:hover{border-color:var(--gold);color:var(--gold)}
+.cx-ph-meta{font-size:16px;font-style:italic;color:var(--cream);opacity:.7;margin-top:4px}
+.cx-ph-links{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.cx-ph-links a{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.14em;color:var(--gold);border:1px solid rgba(201,169,110,.35);padding:8px 10px;text-decoration:none}
+.cx-ph-links a:hover{background:var(--golddim)}
+.cx-empty{padding:26px 22px;font-size:19px;line-height:1.6;color:var(--cream);opacity:.8}
+.cx-empty b{color:var(--gold);font-weight:600}
+.cx-v{padding:14px 20px;border-bottom:1px solid var(--ash)}
+.cx-v.hl{background:rgba(201,169,110,.06)}
+.cx-v-ref{font-family:'Cinzel',serif;font-size:13px;letter-spacing:.14em;color:var(--gold);text-decoration:none}
+.cx-v-text{font-size:18px;line-height:1.55;color:var(--white);opacity:.92;margin:3px 0 8px}
+.cx-refs{display:flex;flex-wrap:wrap;gap:5px}
+.cx-r{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.08em;padding:6px 8px;min-height:32px;border:1px solid var(--ash2);background:none;color:var(--cream);cursor:pointer}
+.cx-r:hover,.cx-r.open{border-color:var(--gold);color:var(--gold)}
+.cx-r.more{border-style:dashed;opacity:.7}
+.cx-open{margin-top:8px;border-left:2px solid var(--gold);padding:6px 0 6px 12px}
+.cx-open p{font-size:17px;line-height:1.55;color:var(--cream);margin-bottom:4px}
+.cx-open p sup{font-family:'Cinzel',serif;font-size:10px;color:var(--gold);margin-right:4px}
+.cx-open-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.cx-open-links a,.cx-open-links button{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.14em;color:var(--gold);background:none;border:none;padding:6px 0;cursor:pointer;text-decoration:none}
+.cx-open-links a:hover,.cx-open-links button:hover{text-decoration:underline}
+/* about */
+.cx-about{max-width:900px;margin:34px auto 0;padding:0 24px;position:relative;z-index:1}
+.cx-about h3{font-family:'Cinzel',serif;font-weight:400;font-size:15px;letter-spacing:.24em;color:var(--gold);margin:22px 0 8px}
+.cx-about p{font-size:19px;line-height:1.65;color:var(--cream);opacity:.85}
+.cx-about a{color:var(--gold)}
+.cx-truth{border:1px solid var(--ash);border-left:3px solid var(--gold);background:var(--parchment);padding:14px 18px;margin-top:18px;font-style:italic}
+@media(max-width:1180px){
+  .cx-main{grid-template-columns:1fr}
+  .cx-panel{position:static;max-height:none}
+  .cx-ph{position:static}
+}
+@media(max-width:640px){
+  .cx-hero{padding:30px 16px 18px}
+  .cx-wrap{padding:12px 12px 30px}
+  .cx-stats{gap:14px;flex-wrap:nowrap}.cx-stat b{font-size:19px}.cx-stat span{font-size:9px;letter-spacing:.14em}
+  .cx-tools{gap:6px;margin-bottom:8px}
+  .cx-tools form{flex-basis:100%}
+  .cx-sel{flex:1 1 0;min-width:0;font-size:11px;padding:0 6px}
+  #cx-str{flex:1.3 1 0}
+  .cx-chip{min-height:38px;padding:0 9px;font-size:10px;letter-spacing:.08em}
+  #cx-clear{min-height:38px;font-size:10px;padding:0 10px}
+  .cx-v{padding:12px 14px}
+}
+</style>
+</head>
+<body>
+<nav class="miltha-nav" id="miltha-nav">
+  <a href="index.html" class="nav-brand">MILTHA <span>ܡܸܠܬ݂ܵܐ · THE WORD</span></a>
+  <ul class="nav-links">
+    <li><a href="daily.html">DAILY WORD</a></li>
+    <li><a href="knowledge.html">KNOWLEDGE ENGINE</a></li>
+    <li><a href="bible.html">BIBLE</a></li>
+    <li><a href="study.html">WORD BY WORD</a></li>
+    <li><a href="connections.html">CONNECTIONS</a></li>
+    <li><a href="history.html">HISTORY</a></li>
+    <li><a href="library.html">LIBRARY</a></li>
+    <li><a href="community.html">COMMUNITY</a></li>
+  </ul>
+  <div class="nav-right"><a href="contribute.html" class="nav-btn nav-contribute">✦ CONTRIBUTE</a></div>
+</nav>
+<div class="page-content">
+  <div class="page-hero cx-hero">
+    <div class="section-label" style="text-align:center">CONNECTIONS</div>
+    <h1 class="page-title">ONE BOOK, ONE STORY</h1>
+    <div class="page-subtitle">Every arc joins two verses that speak to each other — the same words, people, promises and events, from Genesis to Revelation. Touch any chapter to see where it reaches.</div>
+    <div class="cx-stats">
+      <div class="cx-stat"><b id="st-arcs">104,155</b><span>CONNECTIONS</span></div>
+      <div class="cx-stat"><b>31,102</b><span>VERSES</span></div>
+      <div class="cx-stat"><b>1,189</b><span>CHAPTERS</span></div>
+      <div class="cx-stat"><b>66</b><span>BOOKS</span></div>
+    </div>
+  </div>
+
+  <div class="cx-wrap">
+    <div class="cx-tools">
+      <form id="cx-form" role="search">
+        <input class="cx-in" id="cx-q" type="search" maxlength="40" placeholder="Go to — Isaiah 53, John 3:16" aria-label="Go to a verse or chapter" autocomplete="off">
+        <button class="cx-btn gold" type="submit">GO</button>
+      </form>
+      <select class="cx-sel" id="cx-book" aria-label="Book"></select>
+      <select class="cx-sel" id="cx-ch" aria-label="Chapter"></select>
+      <select class="cx-sel" id="cx-str" aria-label="How many connections to show" title="Cross-references are rated by readers; this sets how many to draw">
+        <option value="15">STRONGEST</option>
+        <option value="7" selected>MOST AGREED</option>
+        <option value="5">ALL</option>
+      </select>
+    </div>
+    <div class="cx-tools">
+      <div class="cx-chips" role="group" aria-label="Which connections to show">
+        <button class="cx-chip on" data-f="all">ALL CONNECTIONS</button>
+        <button class="cx-chip" data-f="bridge">OLD ↔ NEW</button>
+        <button class="cx-chip" data-f="ot">WITHIN THE OLD</button>
+        <button class="cx-chip" data-f="nt">WITHIN THE NEW</button>
+      </div>
+      <button class="cx-btn" id="cx-clear" style="margin-left:auto;display:none">✕ CLEAR SELECTION</button>
+    </div>
+
+    <div class="cx-main">
+      <div>
+        <div class="cx-chart" id="cx-chart">
+          <canvas id="cx-base" aria-hidden="true"></canvas>
+          <canvas id="cx-over" aria-hidden="true"></canvas>
+          <div class="cx-loading" id="cx-loading">DRAWING THE CONNECTIONS…</div>
+          <div class="cx-tip" id="cx-tip"></div>
+        </div>
+        <div class="cx-legend" id="cx-legend" aria-label="Colour key: each arc takes the colour of the part of the Bible where it begins"></div>
+        <div class="cx-hint">Each arc takes the colour of the part of the Bible where it begins. Tap a colour to light up that part. The bars along the bottom are the chapters, sized by their number of verses.</div>
+      </div>
+      <aside class="cx-panel" id="cx-panel" aria-live="polite">
+        <div class="cx-empty">
+          <b>Choose a chapter</b> — touch the chart, type a reference above, or pick a book and chapter.<br><br>
+          Try <a href="#isaiah/53" style="color:var(--gold)">Isaiah 53</a>, <a href="#genesis/3" style="color:var(--gold)">Genesis 3</a>, <a href="#psalms/22" style="color:var(--gold)">Psalm 22</a> or <a href="#hebrews/1" style="color:var(--gold)">Hebrews 1</a>.
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="cx-about">
+    <h3>WHAT YOU ARE LOOKING AT</h3>
+    <p>All 31,102 verses of the Bible run along the bottom, from Genesis 1:1 on the left to Revelation 22:21 on the right. Each arc joins two verses that share a word, a person, a place, a promise or a quotation. The longest arcs reach from the Law and the Prophets into the Gospels and the letters of the apostles.</p>
+    <h3>WHERE THE CONNECTIONS COME FROM</h3>
+    <p>The cross-references come from <a href="https://www.openbible.info/labs/cross-references/" rel="noopener" target="_blank">OpenBible.info</a> (Creative Commons Attribution licence). They are drawn mainly from the <em>Treasury of Scripture Knowledge</em>, a public-domain list compiled in the 1800s and used in study Bibles ever since, and readers have rated how closely each pair is related. “Most agreed” shows the pairs readers rated most highly; “All” shows every pair with at least a few votes. The verse lists on the right include a few more pairs than the chart draws.</p>
+    <p>This page was inspired by the 2007 cross-reference chart made by Chris Harrison and Pastor Christoph Römhild. Their picture is their own work; this one is drawn fresh from the open data above, so that every connection can be opened and read.</p>
+    <h3>A CLOSER LOOK AT PROPHECY</h3>
+    <p>For the prophecies of the Messiah in particular — from the Law, the Psalms and the Prophets to their fulfilment in Jesus Christ — open <a href="constellation.html">The Prophecy Constellation</a>.</p>
+    <div class="cx-truth">Cross-references are a human study aid, not part of Scripture. Some are direct quotations; others are only shared words or themes. Read each verse in its own place, and let the Word of God be the judge.</div>
+  </div>
+</div>
+<footer class="miltha-footer">
+  <div class="footer-brand">MILTHA <span>ܡܸܠܺܬ݂ܵܐ · MILTHA.ORG</span></div>
+  <ul class="footer-links"><li><a href="daily.html">DAILY WORD</a></li><li><a href="bible.html">BIBLE</a></li><li><a href="connections.html">CONNECTIONS</a></li><li><a href="community.html">COMMUNITY</a></li><li><a href="search.html">SEARCH</a></li><li><a href="privacy.html">PRIVACY</a></li></ul>
+  <div class="footer-copy">© 2026 MILTHA · THE WORD, AS IT WAS SPOKEN.</div>
+</footer>
+<script src="js/miltha.js"></script>
+<script src="js/account.js"></script>
+<script>
+/* Connections — data/xrefs/arcs.bin (verse pairs) and data/xrefs/<book>.json (verse lists),
+   built by tools/build_xrefs.py from OpenBible.info (CC BY). Verse counts: data/bible/index.json. */
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NAMES=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Solomon','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation'];
+const SHORT=['Gen','Exod','Lev','Num','Deut','Josh','Judg','Ruth','1 Sam','2 Sam','1 Kgs','2 Kgs','1 Chr','2 Chr','Ezra','Neh','Esth','Job','Ps','Prov','Eccl','Song','Isa','Jer','Lam','Ezek','Dan','Hos','Joel','Amos','Obad','Jonah','Mic','Nah','Hab','Zeph','Hag','Zech','Mal','Matt','Mark','Luke','John','Acts','Rom','1 Cor','2 Cor','Gal','Eph','Phil','Col','1 Thess','2 Thess','1 Tim','2 Tim','Titus','Phlm','Heb','Jas','1 Pet','2 Pet','1 John','2 John','3 John','Jude','Rev'];
+const SECTIONS=[
+  {name:'THE LAW',from:0,to:4,col:'#D9B06A'},
+  {name:'HISTORY',from:5,to:16,col:'#E07F45'},
+  {name:'POETRY & WISDOM',from:17,to:21,col:'#D8C35A'},
+  {name:'MAJOR PROPHETS',from:22,to:26,col:'#D8574F'},
+  {name:'MINOR PROPHETS',from:27,to:38,col:'#C9739A'},
+  {name:'GOSPELS',from:39,to:42,col:'#F2E6B8'},
+  {name:'ACTS',from:43,to:43,col:'#62C3AE'},
+  {name:'LETTERS',from:44,to:64,col:'#7FA3E4'},
+  {name:'REVELATION',from:65,to:65,col:'#A88AE6'}];
+const SECT_OF=[];SECTIONS.forEach((s,i)=>{for(let b=s.from;b<=s.to;b++)SECT_OF[b]=i;});
+
+let IDS=[],COUNTS=[],BSTART=[],CSTART=[],CH_BOOK=[],CH_NUM=[],V_CH=null,TOTAL=0,NT0=0;
+let ARCS=null,NARCS=0,ADJ_OFF=null,ADJ=null;
+let minVotes=7,filt='all';
+let sel=null,hover=null;      // {kind:'chapter'|'book'|'verse'|'section', g0, g1, ...}
+let panelBook=-1,panelCh=0,panelVerse=0;
+const cache={};
+function getJSON(u){if(!cache[u])cache[u]=fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).catch(e=>{delete cache[u];throw e;});return cache[u];}
+
+/* ---------- references ---------- */
+const ALIAS={gen:0,ge:0,gn:0,ex:1,exo:1,exod:1,lev:2,lv:2,num:3,nm:3,deut:4,dt:4,deu:4,josh:5,jos:5,judg:6,jdg:6,ru:7,rut:7,
+ ezr:14,neh:15,est:16,esth:16,jb:17,ps:18,psa:18,psalm:18,pss:18,prov:19,pr:19,pro:19,eccl:20,ecc:20,qoh:20,song:21,sos:21,songofsongs:21,songofsolomon:21,canticles:21,
+ isa:22,is:22,jer:23,lam:24,ezek:25,eze:25,dan:26,hos:27,joe:28,am:29,amo:29,obad:30,ob:30,jon:31,mic:32,nah:33,hab:34,zeph:35,zep:35,hag:36,zech:37,zec:37,mal:38,
+ mt:39,matt:39,mat:39,mk:40,mrk:40,mar:40,lk:41,luk:41,jn:42,jhn:42,joh:42,ac:43,act:43,rom:44,ro:44,gal:47,eph:48,phil:49,php:49,col:50,tit:55,phlm:56,phm:56,philem:56,
+ heb:57,jas:58,jam:58,jude:64,jud:64,rev:65,re:65,revelations:65};
+const NUMBERED={sam:'samuel',sa:'samuel',kgs:'kings',ki:'kings',kings:'kings',chr:'chronicles',chron:'chronicles',cor:'corinthians',co:'corinthians',thess:'thessalonians',th:'thessalonians',thes:'thessalonians',tim:'timothy',ti:'timothy',pet:'peter',pe:'peter',pt:'peter',jn:'john',jhn:'john',joh:'john',jo:'john'};
+function findBook(raw){
+  let s=raw.toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^(iii|ii|i)(?=[a-z])/,m=>({i:'1',ii:'2',iii:'3'}[m]));
+  if(!s)return -1;
+  let i=IDS.indexOf(s);if(i>=0)return i;
+  if(s in ALIAS)return ALIAS[s];
+  const m=s.match(/^([123])([a-z]+)$/);
+  if(m){const base=NUMBERED[m[2]]||m[2];i=IDS.indexOf(m[1]+base);if(i>=0)return i;i=IDS.findIndex(id=>id.startsWith(m[1]+base));if(i>=0)return i;}
+  const pre=IDS.filter(id=>id.startsWith(s)&&!/^\d/.test(id));
+  return pre.length===1?IDS.indexOf(pre[0]):-1;
+}
+function parseRef(q){
+  const m=q.trim().match(/^(.+?)\s*(\d+)(?:\s*[:.]\s*(\d+))?\s*$/);
+  let b,c=1,v=0;
+  if(m){b=findBook(m[1]);c=+m[2];v=m[3]===undefined?0:+m[3];}
+  else{b=findBook(q);}
+  if(b<0||b===undefined)return null;
+  c=Math.min(Math.max(1,c),COUNTS[b].length);
+  if(v>COUNTS[b][c-1])v=0;
+  return {b,c,v};
+}
+const g=(b,c,v)=>CSTART[BSTART[b]+c-1]+(v||1)-1;
+function refLabel(b,c,v,c2,v2,short){
+  const n=(short?SHORT:NAMES)[b];
+  if(!v)return `${n} ${c}`;
+  if(c2===undefined)return `${n} ${c}:${v}`;
+  return c2===c?`${n} ${c}:${v}–${v2}`:`${n} ${c}:${v}–${c2}:${v2}`;
+}
+function parseCompact(s){const [a,e]=s.split('-');const [b,c,v]=a.split('.').map(Number);if(!e)return {b,c,v};const [c2,v2]=e.split('.').map(Number);return {b,c,v,c2,v2};}
+
+/* ---------- data ---------- */
+async function load(){
+  const idx=await getJSON('data/bible/index.json');
+  IDS=Object.keys(idx);COUNTS=IDS.map(id=>idx[id].kjv);
+  let n=0,ci=0;
+  COUNTS.forEach((chs,b)=>{BSTART[b]=ci;chs.forEach((vc,c)=>{CSTART[ci]=n;CH_BOOK[ci]=b;CH_NUM[ci]=c+1;n+=vc;ci++;});});
+  TOTAL=n;CSTART[ci]=n;NT0=CSTART[BSTART[39]];BSTART[66]=ci;
+  V_CH=new Uint16Array(TOTAL);for(let c=0;c<ci;c++)V_CH.fill(c,CSTART[c],CSTART[c+1]);
+  fillPickers();
+  const buf=await fetch('data/xrefs/arcs.bin').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer();});
+  ARCS=new Uint16Array(buf);NARCS=ARCS.length/3;
+  const cnt=new Int32Array(TOTAL+1);
+  for(let i=0;i<NARCS;i++){cnt[ARCS[i*3]+1]++;cnt[ARCS[i*3+1]+1]++;}
+  for(let v=0;v<TOTAL;v++)cnt[v+1]+=cnt[v];
+  ADJ_OFF=cnt;ADJ=new Int32Array(NARCS*2);const pos=cnt.slice(0,TOTAL);
+  for(let i=0;i<NARCS;i++){ADJ[pos[ARCS[i*3]]++]=i;ADJ[pos[ARCS[i*3+1]]++]=i;}
+}
+
+/* ---------- filters ---------- */
+function arcOn(i){
+  if(ARCS[i*3+2]<minVotes)return false;
+  if(filt==='all')return true;
+  const a=ARCS[i*3],b=ARCS[i*3+1];
+  if(filt==='bridge')return a<NT0&&b>=NT0;
+  if(filt==='ot')return b<NT0;
+  return a>=NT0;
+}
+function visibleCount(){let n=0;for(let i=0;i<NARCS;i++)if(arcOn(i))n++;return n;}
+
+/* ---------- drawing ---------- */
+const chart=$('cx-chart'),base=$('cx-base'),over=$('cx-over');
+let W=0,H=0,BASE=0,BARH=0,PAD=0,KY=1,DPR=1;
+const X=v=>PAD+(v+.5)/TOTAL*(W-2*PAD);
+const V_AT=x=>Math.max(0,Math.min(TOTAL-1,Math.floor((x-PAD)/(W-2*PAD)*TOTAL)));
+function layout(){
+  W=chart.clientWidth;
+  const phone=W<640;
+  BARH=phone?34:52;
+  const room=Math.max(phone?190:300,Math.min(window.innerHeight-(phone?300:280),760));
+  const arcH=Math.min((W-0)/2,room);
+  PAD=4;
+  KY=arcH/((W-2*PAD)/2);
+  BASE=arcH+4;
+  H=BASE+BARH+30;
+  DPR=Math.min(window.devicePixelRatio||1,2);
+  for(const c of [base,over]){c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);c.style.width=W+'px';c.style.height=H+'px';}
+}
+function arcPath(p,a,b){
+  const x1=X(a),x2=X(b),r=(x2-x1)/2;
+  p.moveTo(x2,BASE);p.ellipse(x1+r,BASE,r,r*KY,0,0,Math.PI,true);
+}
+function drawBase(){
+  const ctx=base.getContext('2d');
+  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
+  const n=visibleCount();
+  // short arcs pile up, so they are drawn fainter than long ones: 4 length bands per section
+  const BANDS=[.012,.05,.16,1.01],paths=SECTIONS.map(()=>BANDS.map(()=>new Path2D()));
+  for(let i=0;i<NARCS;i++){if(!arcOn(i))continue;const a=ARCS[i*3],b=ARCS[i*3+1],f=(b-a)/TOTAL;
+    let k=0;while(f>BANDS[k])k++;arcPath(paths[SECT_OF[CH_BOOK[V_CH[a]]]][k],a,b);}
+  ctx.lineWidth=W<640?.45:.5;
+  const dens=Math.min(1.5,40000/Math.max(n,1))*(W<640?.7:1);
+  const BA=[.018,.03,.055,.1];
+  for(let k=BANDS.length-1;k>=0;k--)SECTIONS.forEach((s,i)=>{ctx.strokeStyle=hexA(s.col,Math.min(.6,BA[k]*dens));ctx.stroke(paths[i][k]);});
+  ctx.globalCompositeOperation='source-over';
+  drawAxis(ctx);
+  $('st-arcs').textContent=n.toLocaleString();
+}
+function hexA(h,a){return `rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`;}
+function drawAxis(ctx,hiCh=-1){
+  ctx.fillStyle='rgba(201,169,110,.55)';ctx.fillRect(PAD,BASE,W-2*PAD,1);
+  const maxV=176,nch=CSTART.length-1;
+  for(let c=0;c<nch;c++){
+    const x1=X(CSTART[c])-.5*(W-2*PAD)/TOTAL,x2=X(CSTART[c+1])-.5*(W-2*PAD)/TOTAL;
+    const vc=CSTART[c+1]-CSTART[c],h=3+vc/maxV*(BARH-6);
+    ctx.fillStyle=c===hiCh?'#FFD98A':(CH_BOOK[c]%2?'rgba(237,228,208,.42)':'rgba(237,228,208,.72)');
+    ctx.fillRect(x1,BASE+2,Math.max(.6,x2-x1-(x2-x1>3?.6:0)),h);
+  }
+  // section bands + labels
+  const y=BASE+BARH+6;
+  ctx.font=`${W<640?9:10}px Cinzel,serif`;ctx.textBaseline='top';ctx.textAlign='center';
+  SECTIONS.forEach(s=>{
+    const x1=X(CSTART[BSTART[s.from]]),x2=X(CSTART[BSTART[s.to+1]]-1);
+    ctx.fillStyle=hexA(s.col,.7);ctx.fillRect(x1,y,x2-x1,2);
+    const label=s.name.replace('POETRY & WISDOM','POETRY');
+    if(ctx.measureText(label).width<x2-x1-4){ctx.fillStyle=hexA(s.col,.8);ctx.fillText(label,(x1+x2)/2,y+6);}
+  });
+  const xn=X(NT0)-.5;ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(xn,BASE+2,1,BARH+16);
+}
+function rangeOf(o){return o?[o.g0,o.g1]:null;}
+function drawOver(){
+  const ctx=over.getContext('2d');
+  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
+  const o=sel||hover;
+  base.classList.toggle('dim',!!o);
+  if(!o)return;
+  const [g0,g1]=rangeOf(o),seen=new Set(),paths=SECTIONS.map(()=>new Path2D());
+  let n=0;
+  for(let v=g0;v<=g1;v++)for(let k=ADJ_OFF[v];k<ADJ_OFF[v+1];k++){const i=ADJ[k];if(seen.has(i)||!arcOn(i))continue;seen.add(i);n++;arcPath(paths[SECT_OF[CH_BOOK[V_CH[ARCS[i*3]]]]],ARCS[i*3],ARCS[i*3+1]);}
+  ctx.globalCompositeOperation='lighter';
+  ctx.lineWidth=n>3000?.7:n>600?1:1.4;
+  const a=Math.max(.16,Math.min(.85,500/Math.max(n,1)));
+  SECTIONS.forEach((s,i)=>{ctx.strokeStyle=hexA(s.col,a);ctx.stroke(paths[i]);});
+  ctx.globalCompositeOperation='source-over';
+  // mark the selected range on the axis
+  const x1=X(g0)-1,x2=X(g1)+1;
+  ctx.fillStyle='rgba(255,217,138,.95)';ctx.fillRect(x1,BASE-2,Math.max(2,x2-x1),4);
+  o.count=n;
+}
+function countFor(g0,g1){const seen=new Set();for(let v=g0;v<=g1;v++)for(let k=ADJ_OFF[v];k<ADJ_OFF[v+1];k++){const i=ADJ[k];if(arcOn(i))seen.add(i);}return seen.size;}
+
+/* ---------- selection ---------- */
+function chapterSel(b,c){const ci=BSTART[b]+c-1;return {kind:'chapter',b,c,g0:CSTART[ci],g1:CSTART[ci+1]-1};}
+function verseSel(b,c,v){const x=g(b,c,v);return {kind:'verse',b,c,v,g0:x,g1:x};}
+function select(o,opts={}){
+  sel=o;hover=null;drawOver();
+  $('cx-clear').style.display=o?'':'none';
+  document.querySelectorAll('.cx-leg').forEach(l=>l.classList.toggle('on',!!o&&o.kind==='section'&&+l.dataset.s===o.s));
+  if(o&&(o.kind==='chapter'||o.kind==='verse')){
+    $('cx-book').value=o.b;fillChapters(o.b);$('cx-ch').value=o.c;
+    if(opts.hash!==false){const h=`#${IDS[o.b]}/${o.c}${o.kind==='verse'?'/'+o.v:''}`;if(location.hash!==h)history.replaceState(null,'',h);}
+    if(opts.panel!==false)showPanel(o.b,o.c,o.kind==='verse'?o.v:0);
+  }
+}
+function selectChapter(b,c,v){select(v?verseSel(b,c,v):chapterSel(b,c));}
+
+/* ---------- pickers ---------- */
+function fillPickers(){
+  $('cx-book').innerHTML='<option value="">BOOK</option>'+NAMES.map((n,i)=>`<option value="${i}">${n.toUpperCase()}</option>`).join('');
+  $('cx-ch').innerHTML='<option value="">CH.</option>';
+}
+function fillChapters(b){
+  const n=COUNTS[b]?.length||0,cur=$('cx-ch').dataset.b;
+  if(cur==String(b))return;
+  $('cx-ch').dataset.b=b;
+  $('cx-ch').innerHTML='<option value="">CH.</option>'+Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
+}
+$('cx-book').onchange=e=>{const b=e.target.value;if(b==='')return;fillChapters(+b);
+  const ci=BSTART[+b];select({kind:'book',b:+b,g0:CSTART[ci],g1:CSTART[BSTART[+b+1]]-1});$('cx-book').value=b;showBookPanel(+b);};
+$('cx-ch').onchange=e=>{const b=$('cx-book').value,c=e.target.value;if(b===''||c==='')return;selectChapter(+b,+c);};
+$('cx-form').onsubmit=e=>{e.preventDefault();const r=parseRef($('cx-q').value);if(!r){$('cx-q').value='';$('cx-q').placeholder='Not found — try "Isaiah 53" or "John 3:16"';return;}selectChapter(r.b,r.c,r.v);$('cx-q').blur();};
+$('cx-str').onchange=e=>{minVotes=+e.target.value;redraw();};
+document.querySelectorAll('.cx-chip').forEach(btn=>btn.onclick=()=>{
+  filt=btn.dataset.f;document.querySelectorAll('.cx-chip').forEach(b=>b.classList.toggle('on',b===btn));redraw();});
+$('cx-clear').onclick=()=>{select(null);history.replaceState(null,'',location.pathname);};
+function redraw(){drawBase();drawOver();if(panelBook>=0)updatePanelCount();}
+
+/* legend */
+$('cx-legend').innerHTML=SECTIONS.map((s,i)=>`<button class="cx-leg" data-s="${i}"><i style="background:${s.col}"></i>${s.name}</button>`).join('');
+document.querySelectorAll('.cx-leg').forEach(l=>l.onclick=()=>{
+  const s=SECTIONS[+l.dataset.s];
+  if(sel&&sel.kind==='section'&&sel.s===+l.dataset.s){select(null);return;}
+  select({kind:'section',s:+l.dataset.s,g0:CSTART[BSTART[s.from]],g1:CSTART[BSTART[s.to+1]]-1});
+});
+
+/* ---------- pointer ---------- */
+const tip=$('cx-tip');
+function chAt(x){return V_CH[V_AT(x)];}
+let lastHoverCh=-1;
+chart.addEventListener('pointermove',e=>{
+  if(!ARCS||e.pointerType==='touch')return;
+  const r=chart.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(x<PAD||x>W-PAD){hideTip();return;}
+  const ci=chAt(x),b=CH_BOOK[ci],c=CH_NUM[ci];
+  if(ci!==lastHoverCh){
+    lastHoverCh=ci;
+    if(!sel){hover=chapterSel(b,c);drawOver();}
+    const n=countFor(CSTART[ci],CSTART[ci+1]-1);
+    tip.innerHTML=`${esc(NAMES[b].toUpperCase())} ${c}<small>${n.toLocaleString()} CONNECTION${n===1?'':'S'} · CLICK TO OPEN</small>`;
+  }
+  tip.style.display='block';
+  tip.style.left=Math.max(80,Math.min(W-80,x))+'px';tip.style.top=Math.max(40,y-6)+'px';
+});
+chart.addEventListener('pointerleave',hideTip);
+function hideTip(){tip.style.display='none';lastHoverCh=-1;if(hover){hover=null;drawOver();}}
+chart.addEventListener('click',e=>{
+  if(!ARCS)return;
+  const r=chart.getBoundingClientRect(),x=e.clientX-r.left;
+  if(x<PAD||x>W-PAD)return;
+  const ci=chAt(x);
+  selectChapter(CH_BOOK[ci],CH_NUM[ci]);
+  if(window.innerWidth<=1180&&e.pointerType!=='mouse')setTimeout(()=>$('cx-panel').scrollIntoView({behavior:'smooth',block:'start'}),60);
+});
+
+/* ---------- panel ---------- */
+function sectLine(b){const s=SECTIONS[SECT_OF[b]];return `<div class="cx-ph-sect" style="color:${s.col}">${b<39?'OLD':'NEW'} TESTAMENT · ${s.name}</div>`;}
+function showBookPanel(b){
+  panelBook=-1;
+  const chs=COUNTS[b].length,ci=BSTART[b];
+  const n=countFor(CSTART[ci],CSTART[BSTART[b+1]]-1);
+  $('cx-panel').innerHTML=`<div class="cx-ph">${sectLine(b)}<div class="cx-ph-title"><h2>${esc(NAMES[b].toUpperCase())}</h2></div>
+    <div class="cx-ph-meta">${n.toLocaleString()} connections shown in the chart · ${chs} chapter${chs>1?'s':''}</div></div>
+    <div class="cx-empty">Choose a chapter:<div class="cx-refs" style="margin-top:10px">${Array.from({length:chs},(_,i)=>`<button class="cx-r" data-c="${i+1}">${i+1}</button>`).join('')}</div></div>`;
+  $('cx-panel').querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>selectChapter(b,+x.dataset.c));
+}
+async function showPanel(b,c,v){
+  const same=panelBook===b&&panelCh===c;
+  panelBook=b;panelCh=c;panelVerse=v;
+  if(same){markVerse(v,true);return;}
+  const nv=COUNTS[b][c-1];
+  $('cx-panel').innerHTML=`<div class="cx-ph">${sectLine(b)}
+    <div class="cx-ph-title"><h2>${esc(NAMES[b].toUpperCase())} ${c}</h2>
+      <div class="cx-arrows"><button id="cx-prev" aria-label="Previous chapter">‹</button><button id="cx-next" aria-label="Next chapter">›</button></div></div>
+    <div class="cx-ph-meta" id="cx-count"></div>
+    <div class="cx-ph-links"><a href="bible.html#${IDS[b]}/${c}">READ THE CHAPTER</a><a href="study.html#${IDS[b]}/${c}/1">WORD BY WORD</a></div></div>
+    <div id="cx-list"><div class="cx-empty">Loading…</div></div>`;
+  $('cx-prev').onclick=()=>stepChapter(-1);$('cx-next').onclick=()=>stepChapter(1);
+  updatePanelCount();
+  let xr={},kjv=null;
+  try{[xr,kjv]=await Promise.all([getJSON(`data/xrefs/${IDS[b]}.json`).catch(()=>({})),getJSON(`data/bible/kjv/${IDS[b]}.json`).catch(()=>null)]);}catch(e){}
+  if(panelBook!==b||panelCh!==c)return;
+  const lists=xr[c]||{},verses=Object.keys(lists).map(Number).sort((x,y)=>x-y);
+  if(!verses.length){$('cx-list').innerHTML='<div class="cx-empty">No cross-references are listed for this chapter.</div>';return;}
+  $('cx-list').innerHTML=verses.map(vn=>{
+    const refs=lists[vn],first=refs.slice(0,6),rest=refs.slice(6);
+    const chip=(r,hide)=>{const p=parseCompact(r[0]);return `<button class="cx-r" data-r="${r[0]}"${hide?' hidden':''}>${esc(refLabel(p.b,p.c,p.v,p.c2,p.v2,true).toUpperCase())}</button>`;};
+    return `<div class="cx-v" id="cx-v${vn}" data-v="${vn}">
+      <a class="cx-v-ref" href="study.html#${IDS[b]}/${c}/${vn}" title="Study this verse word by word">${c}:${vn}</a>
+      <div class="cx-v-text">${esc(kjv?.[c-1]?.[vn-1]||'')}</div>
+      <div class="cx-refs">${first.map(r=>chip(r)).join('')}${rest.map(r=>chip(r,true)).join('')}${rest.length?`<button class="cx-r more">+${rest.length} MORE</button>`:''}</div>
+    </div>`;}).join('')+(verses.length<nv?`<div class="cx-empty" style="font-size:16px">${nv-verses.length} verse${nv-verses.length>1?'s':''} in this chapter ${nv-verses.length>1?'have':'has'} no listed cross-references.</div>`:'');
+  const list=$('cx-list');
+  list.querySelectorAll('.cx-v').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{if(sel&&sel.kind==='verse'&&sel.v===+el.dataset.v)return;hover=verseSel(b,c,+el.dataset.v);const keep=sel;sel=null;drawOver();sel=keep;});
+    el.addEventListener('mouseleave',()=>{hover=null;drawOver();});
+  });
+  list.querySelectorAll('.cx-r.more').forEach(m=>m.onclick=()=>{m.parentNode.querySelectorAll('[hidden]').forEach(x=>x.hidden=false);m.remove();});
+  list.querySelectorAll('.cx-r[data-r]').forEach(btn=>btn.onclick=()=>openRef(btn));
+  if(v)markVerse(v,true);
+}
+function markVerse(v,scroll){
+  document.querySelectorAll('.cx-v.hl').forEach(x=>x.classList.remove('hl'));
+  const el=$('cx-v'+v);if(!el)return;el.classList.add('hl');
+  if(scroll){const p=$('cx-panel');if(getComputedStyle(p).position==='sticky')p.scrollTop=el.offsetTop-p.querySelector('.cx-ph').offsetHeight-6;}
+}
+function updatePanelCount(){
+  const el=$('cx-count');if(!el||panelBook<0)return;
+  const ci=BSTART[panelBook]+panelCh-1,n=countFor(CSTART[ci],CSTART[ci+1]-1);
+  el.textContent=`${n.toLocaleString()} connection${n===1?'':'s'} shown in the chart · ${COUNTS[panelBook][panelCh-1]} verses`;
+}
+function stepChapter(d){
+  let ci=BSTART[panelBook]+panelCh-1+d;
+  if(ci<0||ci>=CSTART.length-1)return;
+  selectChapter(CH_BOOK[ci],CH_NUM[ci]);
+}
+async function openRef(btn){
+  const box=btn.closest('.cx-v'),old=box.querySelector('.cx-open');
+  const was=btn.classList.contains('open');
+  box.querySelectorAll('.cx-r.open').forEach(x=>x.classList.remove('open'));old?.remove();
+  if(was)return;
+  btn.classList.add('open');
+  const p=parseCompact(btn.dataset.r),keys=[];
+  let c=p.c,v=p.v;const c2=p.c2??p.c,v2=p.v2??p.v;
+  while((c<c2||(c===c2&&v<=v2))&&keys.length<8){keys.push([c,v]);v++;if(v>COUNTS[p.b][c-1]){c++;v=1;}}
+  const more=(c<c2||(c===c2&&v<=v2));
+  const div=document.createElement('div');div.className='cx-open';div.innerHTML='<p style="opacity:.6">Loading…</p>';
+  btn.parentNode.after(div);
+  let texts={};
+  try{const kjv=await getJSON(`data/bible/kjv/${IDS[p.b]}.json`);keys.forEach(([cc,vv])=>texts[cc+':'+vv]=kjv?.[cc-1]?.[vv-1]||'');}catch(e){}
+  div.innerHTML=`${keys.map(([cc,vv])=>`<p><sup>${cc}:${vv}</sup>${esc(texts[cc+':'+vv]||'')}</p>`).join('')}${more?'<p style="opacity:.6">…</p>':''}
+    <div class="cx-open-links"><a href="study.html#${IDS[p.b]}/${p.c}/${p.v}">WORD BY WORD →</a><a href="bible.html#${IDS[p.b]}/${p.c}/${p.v}">READ IN CONTEXT →</a><button type="button">SHOW IN CHART →</button></div>`;
+  div.querySelector('button').onclick=()=>{selectChapter(p.b,p.c,p.v);if(window.innerWidth<=1180)chart.scrollIntoView({behavior:'smooth',block:'start'});};
+}
+
+/* ---------- start ---------- */
+function fromHash(){
+  const [id,c,v]=decodeURIComponent(location.hash.slice(1)).split('/');
+  const b=IDS.indexOf(id);if(b<0)return null;
+  const cc=Math.min(Math.max(1,parseInt(c)||1),COUNTS[b].length),vv=parseInt(v)||0;
+  return {b,c:cc,v:vv<=COUNTS[b][cc-1]?vv:0};
+}
+let rt=0;
+function resize(){layout();drawBase();drawOver();}
+load().then(()=>document.fonts?document.fonts.ready:null).then(()=>{
+  layout();
+  requestAnimationFrame(()=>{
+    drawBase();$('cx-loading').remove();
+    const h=fromHash();if(h)select(h.v?verseSel(h.b,h.c,h.v):chapterSel(h.b,h.c),{hash:false});
+    let lastW=chart.clientWidth;
+    new ResizeObserver(()=>{if(chart.clientWidth===lastW)return;lastW=chart.clientWidth;clearTimeout(rt);rt=setTimeout(resize,150);}).observe(chart);
+  });
+}).catch(()=>{$('cx-loading').textContent='COULD NOT LOAD THE CONNECTIONS — PLEASE REFRESH';});
+window.addEventListener('hashchange',()=>{const h=fromHash();if(h)select(h.v?verseSel(h.b,h.c,h.v):chapterSel(h.b,h.c),{hash:false});});
+</script>
+</body>
+</html>
